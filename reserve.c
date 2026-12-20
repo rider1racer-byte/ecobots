@@ -3,6 +3,7 @@
  * ====================================================================== */
 #include "reserve.h"
 #include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 
 /* ---------------------------------------------------------------------
@@ -44,16 +45,19 @@ int initialiser_grille(t_Case grille[MAX_H][MAX_L],t_Rob *robot,t_Drone *drone) 
     }
     
     // Ajout des déchets
-	for (int k=0; k<=MAX_DECHETS;k++) {
+    
+	for (int k=0; k<MAX_DECHETS;k++) {
 		// renvoie 1 si ajouté 0 sinon.
 		if (apparaitre_dechet(grille)==1) nb_dechets++;
     }
+
     /* Drone et robot démarrent sur le premier centre de collecte */
     initRobot(robot,xd,yd);
     init_drone(drone,xd,yd);
     
     // On lance la détection des déchets sur la grille par le drone
     detection_dechets(grille,drone);
+    return nb_dechets;
 }
 
 /* Détection des déchets autour du drone (case + 8 voisines). 
